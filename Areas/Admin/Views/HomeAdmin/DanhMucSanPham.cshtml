@@ -1,0 +1,83 @@
+@* @model IEnumerable<StoreApp.Models.TDanhMucSp> *@
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<TDanhMucSp>
+
+@{
+    ViewData["Title"] = "Danh Mục Sản Phẩm";
+    @* Layout mac dinh da dinh nghia trong ViewStart *@
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="ThemSanPhamMoi">Tạo mới sản phẩm</a>
+</p>
+
+<p>@TempData["Message"]</p>
+
+<table class="table">
+    <thead>
+    <tr class="table-warning">
+        <th>
+            Tên sản phẩm
+        </th>
+        <th>
+            Cân nặng
+        </th>
+        <th>
+            Độ nới
+        </th>
+        <th>
+            Thời gian bảo hành
+        </th>
+        <th>
+            Chiết khấu
+        </th>
+        <th>
+            Giá nhỏ nhất
+        </th>
+
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @{
+        int i = 0;
+    }
+    @foreach (var item in Model)
+    {
+        <tr class=@((i += 1) % 2 == 0 ? "table-success" : "table-primary")>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CanNang)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DoNoi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ThoiGianBaoHanh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ChietKhau)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GiaNhoNhat)
+            </td>
+            <td>
+                <a asp-controller="HomeAdmin" asp-action="SuaSanPham" asp-route-maSanPham="@item.MaSp">Edit</a> |
+                <a asp-action="XoaSanPham" asp-route-maSanPham="@item.MaSp">Xóa</a> |
+                <a asp-controller="HomeAdmin" asp-action="ChiTietSanPham" asp-route-maSanPham="@item.MaSp">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@Html.PagedListPager(Model, page => Url.Action("DanhMucSanPham", new { page = page }), new
+    X.PagedList.Mvc.Core.PagedListRenderOptions()
+    {
+        LiElementClasses = new List<String> { "page-item" },
+        PageClasses = new List<String> { "page-link" }
+    })

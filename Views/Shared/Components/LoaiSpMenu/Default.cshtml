@@ -8,8 +8,57 @@
         <ul>
             @foreach (var item in Model)
             {
-                <li><a asp-controller="Home" asp-action="SanPhamTheoLoai" asp-route-maloai="@item.MaLoai">@item.Loai</a></li>
+                <li onclick="showProductByCategory('@item.MaLoai')"><a>@item.Loai</a></li>
             }
         </ul>
     </div>
 </div>
+
+<script>
+    function showProductByCategory(maloai) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("maloai", maloai);
+
+        window.history.pushState({}, "", url);
+        
+        $('#concatohere')[0].scrollIntoView({
+            behavior: 'smooth',
+        })
+        
+        $.ajax({
+            type: 'GET',
+            url: '/api/productapi/' + maloai,
+            dataType: 'json',
+            success: function (data) {
+                $('#concatohere').html('');
+                $.each(data, function (key, val) {
+                    $('#concatohere').append(`
+                    <div class="col-lg-3 col-md-4 col-sm-6 mix oranges fresh-meat">
+                        <div class="featured__item">
+                            <div class="featured__item__pic set-bg"
+                                 style="background-image: url('/product-images/${val.anhDaiDien || val.AnhDaiDien}');">
+                                <ul class="featured__item__pic__hover">
+                                    <li><a href="#"><i class="fa fa-heart"></i></a></li>
+                                    <li><a href="#"><i class="fa fa-retweet"></i></a></li>
+                                    <li><a href="#"><i class="fa fa-shopping-cart"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="featured__item__text">
+                                <h6>
+                                    <a href="/Home/ProductDetail?masp=${val.maSp || val.MaSp}">
+                                        ${val.tenSp || val.TenSp}
+                                    </a>
+                                </h6>
+                                <h5>${val.giaLonNhat || val.GiaLonNhat || ''}</h5>
+                            </div>
+                        </div>
+                    </div>
+                    `);
+                });
+            },
+            error: function (xhr) {
+                alert(xhr.responseText);
+            }
+        });
+    }
+</script>

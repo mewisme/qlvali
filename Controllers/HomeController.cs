@@ -14,26 +14,18 @@ namespace QLVali.Controllers
         {
             int pageSize = 8;
             int pageNumber = page ?? 1;
-
             var listProduct = db.TDanhMucSps.AsNoTracking().OrderBy(x=>x.TenSp);
-
             var pagedList = new PagedList<TDanhMucSp>(listProduct, pageNumber, pageSize);
-
             return View(pagedList);
         }
 
         public IActionResult SanPhamTheoLoai(String maLoai, int? page)
         {
-
             int pageSize = 8;
             int pageNumber = page ?? 1;
-
             var listProduct = db.TDanhMucSps.Where(x => x.MaLoai == maLoai).OrderBy(x => x.TenSp).ToList();
-
             var pagedList = new PagedList<TDanhMucSp>(listProduct, pageNumber, pageSize);
-
             ViewBag.MaLoai = maLoai;
-
             return View(pagedList);
         }
 

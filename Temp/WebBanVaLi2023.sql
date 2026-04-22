@@ -1,6 +1,4 @@
-CREATE DATABASE [QLBanVaLi]
-USE [QLBanVaLi]
-GO
+
 /****** Object:  Table [dbo].[tAnhChiTietSP]    Script Date: 10/4/2023 3:21:56 PM ******/
 SET ANSI_NULLS ON
 GO

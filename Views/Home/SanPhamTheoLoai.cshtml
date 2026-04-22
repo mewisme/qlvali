@@ -24,14 +24,14 @@
                 </div>
             </div>
         </div>
-        <div class="row featured__filter">
+        <div id="concatohere" class="row featured__filter">
             @foreach (var item in Model)
             {
                 @await Html.PartialAsync("PartialSanPham", item)
             }
         </div>
         <div class="product__pagination">
-            @Html.PagedListPager(Model, page => Url.Action("SanPhamTheoLoai", "Home", new { page, maLoai = ViewBag.MaLoai }))
+            @Html.PagedListPager(Model, page => Url.Action("SanPhamTheoLoai", "Home", new { page, maLoai = ViewBag.MaLoai }) + "#concatohere")
         </div>
     </div>
 </section>

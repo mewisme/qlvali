@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="b1db9be0-b41e-492a-bc1b-cbff984f5888" name="Microsoft SQL Server LocalDB (JetBrains) Mapping">
+      <data-sources db="ed84da76-c6c7-4efc-ad84-47c577bc0c43" />
+      <scope>
+        <node kind="database" qname="master">
+          <node kind="schema" qname="dbo" />
+        </node>
+      </scope>
+    </mapping>
+  </component>
+</project>

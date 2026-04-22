@@ -3466,3 +3466,37 @@ ol {
 		font-size: 24px;
 	}
 }
+
+.product__pagination .pagination {
+	display: flex !important;
+	gap: 10px !important;
+}
+
+.product__pagination .pagination > li > a,
+.product__pagination .pagination > li > span {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-width: 42px !important;
+	height: 42px !important;
+	padding: 0 14px !important;
+	border: 1px solid #e5e7eb !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	color: #6b7280 !important;
+	text-decoration: none !important;
+	box-sizing: border-box !important;
+}
+
+.product__pagination .pagination > li.active > span,
+.product__pagination .pagination > li.active > a {
+	background: #7fad39 !important;
+	border-color: #7fad39 !important;
+	color: #fff !important;
+}
+
+.product__pagination .pagination > li > a:hover {
+	background: #7fad39 !important;
+	border-color: #7fad39 !important;
+	color: #fff !important;
+}
